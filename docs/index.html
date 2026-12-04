@@ -66,6 +66,34 @@ header{border-bottom-color:#d8dfec}.mark{background:#075bff;color:#ffe200}.hero{
 }
 
 @media (max-width: 850px) {
+  .hero::before,
+  .hero::after {
+    --flag-tile: clamp(12px, 4vw, 24px);
+    content: "";
+    position: absolute;
+    top: clamp(24px, 4vw, 34px);
+    width: var(--flag-tile);
+    height: min(76%, 480px);
+    background: conic-gradient(#eef3ff 25%, #111827 0 50%, #eef3ff 0 75%, #111827 0)
+      0 0 / var(--flag-tile) var(--flag-tile);
+    clip-path: polygon(
+      0 0, 88% 0, 100% 6%, 96% 13%, 75% 22%, 68% 30%,
+      82% 39%, 100% 48%, 95% 56%, 72% 65%, 63% 73%,
+      76% 82%, 91% 91%, 82% 97%, 47% 100%, 0 100%
+    );
+    opacity: .88;
+    pointer-events: none;
+  }
+
+  .hero::before {
+    left: 0;
+  }
+
+  .hero::after {
+    right: 0;
+    transform: scaleX(-1);
+  }
+
   .hero .hero-grid {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "trophies" "copy";
