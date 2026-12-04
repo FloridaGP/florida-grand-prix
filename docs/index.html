@@ -110,8 +110,46 @@ header{border-bottom-color:#dedede}.hero{background:radial-gradient(ellipse at 8
   margin-bottom: 0;
 }
 
-.hero-trophies {
+.hero-awards {
   grid-area: trophies;
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  gap: clamp(8px, 1.4vw, 20px);
+  align-items: center;
+  min-width: 0;
+}
+
+.hero-medal {
+  margin: 0;
+  min-width: 0;
+  text-align: center;
+}
+
+.hero-medal a,
+.hero-medal img {
+  display: block;
+}
+
+.hero-medal img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 8px 12px #0008);
+}
+
+.hero-medal figcaption {
+  margin-top: 6px;
+  color: #e6e6e6;
+  font-size: clamp(11px, 1.15vw, 15px);
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+.ticker a {
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
+
+.hero-trophies {
   margin: 0;
   min-width: 0;
   border-radius: 6px;
@@ -308,9 +346,17 @@ header{border-bottom-color:#dedede}.hero{background:radial-gradient(ellipse at 8
   <span class="hero-flag hero-flag-left" aria-hidden="true"></span>
   <span class="hero-flag hero-flag-right" aria-hidden="true"></span>
   <div class="hero-grid">
-    <figure class="hero-trophies">
-      <img src="assets/florida-grand-prix-mvp-trophies.webp" width="1536" height="1024" alt="Florida Grand Prix Boys MVP and Girls MVP trophies in blue crystal with gold lettering" fetchpriority="high">
-    </figure>
+    <div class="hero-awards">
+      <figure class="hero-trophies">
+        <img src="assets/florida-grand-prix-mvp-trophies.webp" width="1536" height="1024" alt="Florida Grand Prix Boys MVP and Girls MVP trophies in blue crystal with gold lettering" fetchpriority="high">
+      </figure>
+      <figure class="hero-medal" id="hero-medal">
+        <a href="assets/florida-grand-prix-medal.webp" target="_blank" rel="noopener" aria-label="View the full-size Florida Grand Prix medal">
+          <img src="assets/florida-grand-prix-medal.webp" width="786" height="820" alt="Florida-shaped Grand Prix medal with the FS NextGen and New Age Runners logos and a blue-and-gold ribbon" decoding="async">
+        </a>
+        <figcaption>5-inch custom medal</figcaption>
+      </figure>
+    </div>
     <div class="hero-copy">
       <div class="eyebrow"><i class="dot"></i> AAU Youth Track &amp; Field</div>
       <h1>FLORIDA <em>GRAND PRIX.</em></h1>
@@ -322,7 +368,7 @@ header{border-bottom-color:#dedede}.hero{background:radial-gradient(ellipse at 8
         <a class="btn secondary" href="https://coachoregistration.com/dbi-bin/meetinfopage.pl?Web_Site_Id=fl_floridagp&amp;Meet_Id=flograprih2602&amp;Team_Id=&amp;" target="_blank" rel="noopener">Register Athletes</a>
       </div>
     </div>
-  </div><div class="hero-bottom"><span>HOSTED BY <strong>FS NEXTGEN × NEW AGE RUNNERS</strong></span><a class="hero-flyer-link" href="assets/florida-grand-prix-2027.jpeg" target="_blank" rel="noopener">Meet flyer</a></div></section><div class="ticker">GRIT ★ SWAG ★ EFFORT &nbsp; / &nbsp; 5-INCH CUSTOM MEDALS &nbsp; / &nbsp; BE WHO YOU SAY YOU ARE</div>
+  </div><div class="hero-bottom"><span>HOSTED BY <strong>FS NEXTGEN × NEW AGE RUNNERS</strong></span><a class="hero-flyer-link" href="assets/florida-grand-prix-2027.jpeg" target="_blank" rel="noopener">Meet flyer</a></div></section><div class="ticker">GRIT ★ SWAG ★ EFFORT &nbsp; / &nbsp; <a href="#hero-medal">5-INCH CUSTOM MEDALS</a> &nbsp; / &nbsp; BE WHO YOU SAY YOU ARE</div>
 <section class="wrap" id="tickets" aria-labelledby="tickets-title">
   <h2 id="tickets-title">Spectator tickets &amp; parking</h2>
   <div class="news arrival-grid">
