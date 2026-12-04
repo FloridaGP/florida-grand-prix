@@ -67,28 +67,22 @@ header{border-bottom-color:#d8dfec}.mark{background:#075bff;color:#ffe200}.hero{
 }
 
 .hero-flag {
-  --flag-width: clamp(17px, 4.7vw, 44px);
+  --flag-width: clamp(19px, 4.7vw, 44px);
   position: absolute;
   z-index: 1;
-  top: clamp(24px, 4vw, 42px);
+  inset-block: 0;
   width: var(--flag-width);
-  height: min(76%, 540px);
-  background: #f8fafc url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAIAAADYYG7QAAAAV0lEQVR42u3RMQqAMBREwcQqTUCwSZH7nyxtwFLEImcQvmAx7wDLwObrflJE+9FDdrb0s4CAgICAgICAgICAgL4tl9pChs45XAYEBAQEBAQEBAQEBPS+BXSsBnoYfpO6AAAAAElFTkSuQmCC") repeat-y;
+  background: #fefefe url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAIAAADYYG7QAAAAVElEQVR42u3RwQnAIBBEUc05eAkJ6b+6gLcUsFiDsIKH9wsYHkx9rrNk9PU/ZecomwUEBAQEBAQEBAQEBLS2GhEpQ+/dXAYEBAQEBAQEBAQEBDTfAM8cBo6xrq32AAAAAElFTkSuQmCC") repeat-y;
   background-size: var(--flag-width) var(--flag-width);
-  clip-path: polygon(
-    0 0, 84% 0, 100% 5%, 95% 13%, 77% 23%, 72% 31%,
-    84% 40%, 100% 49%, 94% 57%, 77% 67%, 70% 75%,
-    81% 84%, 94% 92%, 85% 97%, 54% 100%, 0 100%
-  );
   pointer-events: none;
 }
 
 .hero-flag-left {
-  left: 2px;
+  left: 0;
 }
 
 .hero-flag-right {
-  right: 2px;
+  right: 0;
   transform: scaleX(-1);
 }
 
