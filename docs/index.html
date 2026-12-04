@@ -25,6 +25,7 @@ header{border-bottom-color:#d8dfec}.mark{background:#075bff;color:#ffe200}.hero{
 
 .hero {
   padding-top: clamp(24px, 4vw, 58px);
+  padding-inline: max(6%, 24px);
 }
 
 .hero .hero-grid {
@@ -65,35 +66,33 @@ header{border-bottom-color:#d8dfec}.mark{background:#075bff;color:#ffe200}.hero{
   height: auto;
 }
 
+.hero-flag {
+  --flag-width: clamp(17px, 4.7vw, 44px);
+  position: absolute;
+  z-index: 1;
+  top: clamp(24px, 4vw, 42px);
+  width: var(--flag-width);
+  height: min(76%, 540px);
+  background: #f8fafc url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAIAAADYYG7QAAAAV0lEQVR42u3RMQqAMBREwcQqTUCwSZH7nyxtwFLEImcQvmAx7wDLwObrflJE+9FDdrb0s4CAgICAgICAgICAgL4tl9pChs45XAYEBAQEBAQEBAQEBPS+BXSsBnoYfpO6AAAAAElFTkSuQmCC") repeat-y;
+  background-size: var(--flag-width) var(--flag-width);
+  clip-path: polygon(
+    0 0, 84% 0, 100% 5%, 95% 13%, 77% 23%, 72% 31%,
+    84% 40%, 100% 49%, 94% 57%, 77% 67%, 70% 75%,
+    81% 84%, 94% 92%, 85% 97%, 54% 100%, 0 100%
+  );
+  pointer-events: none;
+}
+
+.hero-flag-left {
+  left: 2px;
+}
+
+.hero-flag-right {
+  right: 2px;
+  transform: scaleX(-1);
+}
+
 @media (max-width: 850px) {
-  .hero::before,
-  .hero::after {
-    --flag-tile: clamp(12px, 4vw, 24px);
-    content: "";
-    position: absolute;
-    top: clamp(24px, 4vw, 34px);
-    width: var(--flag-tile);
-    height: min(76%, 480px);
-    background: conic-gradient(#eef3ff 25%, #111827 0 50%, #eef3ff 0 75%, #111827 0)
-      0 0 / var(--flag-tile) var(--flag-tile);
-    clip-path: polygon(
-      0 0, 88% 0, 100% 6%, 96% 13%, 75% 22%, 68% 30%,
-      82% 39%, 100% 48%, 95% 56%, 72% 65%, 63% 73%,
-      76% 82%, 91% 91%, 82% 97%, 47% 100%, 0 100%
-    );
-    opacity: .88;
-    pointer-events: none;
-  }
-
-  .hero::before {
-    left: 0;
-  }
-
-  .hero::after {
-    right: 0;
-    transform: scaleX(-1);
-  }
-
   .hero .hero-grid {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "trophies" "copy";
@@ -118,6 +117,8 @@ header{border-bottom-color:#d8dfec}.mark{background:#075bff;color:#ffe200}.hero{
   }
 }
 </style><link rel="stylesheet" href="stride.css"></head><body><header class="site-header"><nav class="desktop-nav" aria-label="Main navigation"><a href="https://coachoregistration.com/dbi-bin/meetinfopage.pl?Web_Site_Id=fl_floridagp&amp;Meet_Id=flograprih2602&amp;Team_Id=&amp;" target="_blank" rel="noopener">Register ↗</a><a href="#updates">Updates</a><a href="#schedule">Meet day</a><a href="#weather">Weather</a><a href="#guide">Coach & family guide</a></nav><a class="pill header-parking" href="#parking">Parking · $5 / $7 VIP ↗</a><details class="mobile-menu"><summary aria-label="Open navigation menu"><span>Menu</span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary><nav aria-label="Mobile navigation"><a href="#event-timers">Live event timers <span>↗</span></a><a href="https://coachoregistration.com/dbi-bin/meetinfopage.pl?Web_Site_Id=fl_floridagp&amp;Meet_Id=flograprih2602&amp;Team_Id=&amp;" target="_blank" rel="noopener">Register athletes & teams <span>↗</span></a><a href="#updates">Meet updates <span>↗</span></a><a href="#schedule">Meet-day schedule <span>↗</span></a><a href="#weather">Live weather <span>↗</span></a><a href="#guide">Coach & family guide <span>↗</span></a><a class="mobile-parking" href="#parking">Parking · $5 / $7 VIP <span>↗</span></a></nav></details></header><main><section class="hero">
+  <span class="hero-flag hero-flag-left" aria-hidden="true"></span>
+  <span class="hero-flag hero-flag-right" aria-hidden="true"></span>
   <div class="hero-grid">
     <figure class="hero-trophies">
       <img src="assets/florida-grand-prix-mvp-trophies.webp" width="1536" height="1024" alt="Florida Grand Prix Boys MVP and Girls MVP trophies in blue crystal with gold lettering" fetchpriority="high">
