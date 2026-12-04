@@ -72,9 +72,10 @@ header{border-bottom-color:#d8dfec}.mark{background:#075bff;color:#ffe200}.hero{
   z-index: 1;
   inset-block: 0;
   width: var(--flag-width);
-  background: #fefefe url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAIAAADYYG7QAAAAVElEQVR42u3RwQnAIBBEUc05eAkJ6b+6gLcUsFiDsIKH9wsYHkx9rrNk9PU/ZecomwUEBAQEBAQEBAQEBLS2GhEpQ+/dXAYEBAQEBAQEBAQEBDTfAM8cBo6xrq32AAAAAElFTkSuQmCC") repeat-y;
+  background: #fefefe url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAIAAADYYG7QAAAAVElEQVR42u3RwQnAIBBEUc05eAkJ6b+6gLcUsFiDsIKH9wsYHkx9rrNk9PU/ZecomwUEBAQEBAQEBAQEBLS2GhEpQ+/dXAYEBAQEBAQEBAQEBDTfAM8cBo6xrq32AAAAAElFTkSuQmCC") repeat;
   background-size: var(--flag-width) var(--flag-width);
   pointer-events: none;
+  animation: checkered-flag-wave 3.6s linear infinite;
 }
 
 .hero-flag-left {
@@ -84,6 +85,65 @@ header{border-bottom-color:#d8dfec}.mark{background:#075bff;color:#ffe200}.hero{
 .hero-flag-right {
   right: 0;
   transform: scaleX(-1);
+  animation-delay: -.7s;
+}
+
+@keyframes checkered-flag-wave {
+  0% {
+    clip-path: polygon(
+      0 0, 82% 0%, 95% 6.25%, 100% 12.5%, 95% 18.75%,
+      82% 25%, 69% 31.25%, 64% 37.5%, 69% 43.75%, 82% 50%,
+      95% 56.25%, 100% 62.5%, 95% 68.75%, 82% 75%, 69% 81.25%,
+      64% 87.5%, 69% 93.75%, 82% 100%, 0 100%
+    );
+    background-position: 0px 0;
+  }
+
+  25% {
+    clip-path: polygon(
+      0 0, 64% 0%, 69% 6.25%, 82% 12.5%, 95% 18.75%,
+      100% 25%, 95% 31.25%, 82% 37.5%, 69% 43.75%, 64% 50%,
+      69% 56.25%, 82% 62.5%, 95% 68.75%, 100% 75%, 95% 81.25%,
+      82% 87.5%, 69% 93.75%, 64% 100%, 0 100%
+    );
+    background-position: -4px 0;
+  }
+
+  50% {
+    clip-path: polygon(
+      0 0, 82% 0%, 69% 6.25%, 64% 12.5%, 69% 18.75%,
+      82% 25%, 95% 31.25%, 100% 37.5%, 95% 43.75%, 82% 50%,
+      69% 56.25%, 64% 62.5%, 69% 68.75%, 82% 75%, 95% 81.25%,
+      100% 87.5%, 95% 93.75%, 82% 100%, 0 100%
+    );
+    background-position: 0px 0;
+  }
+
+  75% {
+    clip-path: polygon(
+      0 0, 100% 0%, 95% 6.25%, 82% 12.5%, 69% 18.75%,
+      64% 25%, 69% 31.25%, 82% 37.5%, 95% 43.75%, 100% 50%,
+      95% 56.25%, 82% 62.5%, 69% 68.75%, 64% 75%, 69% 81.25%,
+      82% 87.5%, 95% 93.75%, 100% 100%, 0 100%
+    );
+    background-position: 4px 0;
+  }
+
+  100% {
+    clip-path: polygon(
+      0 0, 82% 0%, 95% 6.25%, 100% 12.5%, 95% 18.75%,
+      82% 25%, 69% 31.25%, 64% 37.5%, 69% 43.75%, 82% 50%,
+      95% 56.25%, 100% 62.5%, 95% 68.75%, 82% 75%, 69% 81.25%,
+      64% 87.5%, 69% 93.75%, 82% 100%, 0 100%
+    );
+    background-position: 0px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-flag {
+    animation: none;
+  }
 }
 
 @media (max-width: 850px) {
