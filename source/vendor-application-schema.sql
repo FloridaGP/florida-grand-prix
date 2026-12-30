@@ -1,6 +1,7 @@
 create table public.florida_gp_vendor_applications (
  id uuid primary key default gen_random_uuid(),
  created_at timestamptz not null default now(),
+ event_selection text not null default 'Florida Grand Prix' check (event_selection in ('Florida Grand Prix','New Age Runners Invitationals','Both events')),
  business_name text not null check (length(trim(business_name)) between 2 and 160),
  contact_name text not null check (length(trim(contact_name)) between 2 and 120),
  email text not null check (length(email) between 5 and 254 and email ~* '^[^[:space:]@]+@[^[:space:]@]+\.[^[:space:]@]+$'),
@@ -19,6 +20,6 @@ create table public.florida_gp_vendor_applications (
 create unique index florida_gp_vendor_business_email_unique on public.florida_gp_vendor_applications (lower(trim(business_name)),lower(trim(email)));
 alter table public.florida_gp_vendor_applications enable row level security;
 revoke all on table public.florida_gp_vendor_applications from public, anon, authenticated;
-grant insert (business_name,contact_name,email,phone,category,setup,footprint,menu,utilities,permits,insurance,notes,accepted) on public.florida_gp_vendor_applications to anon, authenticated;
+grant insert (event_selection,business_name,contact_name,email,phone,category,setup,footprint,menu,utilities,permits,insurance,notes,accepted) on public.florida_gp_vendor_applications to anon, authenticated;
 create policy florida_gp_vendor_submit on public.florida_gp_vendor_applications for insert to anon, authenticated with check (accepted is true and status = 'Pending review');
 grant all on public.florida_gp_vendor_applications to service_role;
